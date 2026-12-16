@@ -75,5 +75,8 @@ if "%RC%"=="0" (
 )
 echo Los reportes locales quedan en: %~dp0reportes_inventario\
 echo.
+echo Abriendo %SNIPE_URL% ...
+start "" "%SNIPE_URL%"
+echo.
 pause
 exit /b %RC%

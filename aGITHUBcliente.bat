@@ -146,7 +146,12 @@ if /i "!RESP!"=="N" (
   exit /b 0
 )
 
-git commit -m "%COMMIT_MSG%" >nul
+echo.
+set "MSG_IN="
+set /p "MSG_IN=Texto del commit [Enter = %COMMIT_MSG%]: "
+if not "!MSG_IN!"=="" set "COMMIT_MSG=!MSG_IN!"
+
+git commit -m "!COMMIT_MSG!" >nul
 if errorlevel 1 (
   echo [ERROR] Fallo git commit.
   popd

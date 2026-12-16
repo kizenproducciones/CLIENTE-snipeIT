@@ -1,0 +1,31 @@
+Carpeta CREDENCIALES - SNIPE-CLIENTE
+====================================
+
+Aqui se colocan las credenciales que se quieran distribuir a los clientes
+de forma cifrada (por ejemplo el token API de Snipe-IT).
+
+Archivos reconocidos por 11-inventarioSnipeit.bat al estar descomprimidos:
+- snipe_token.txt  -> token API de Snipe-IT (una sola linea, sin comillas)
+- snipe_url.txt    -> URL del servidor Snipe-IT (ej: http://192.168.0.10)
+
+Como funciona
+-------------
+1. En el servidor, coloque los archivos en claro en esta carpeta
+   (por ejemplo: credenciales\snipe_token.txt).
+   Los archivos en claro NO se suben a GitHub: estan excluidos por .gitignore
+   y aGITHUBcliente.bat no los copia al repositorio.
+2. Ejecute aGITHUBcliente.bat. Pedira una clave FUERTE (minimo 12 caracteres,
+   al menos 3 de: minusculas, mayusculas, numeros, simbolos) y generara
+   credenciales\credenciales.enc con AES-256 + HMAC-SHA256 (PBKDF2-SHA256).
+3. El repositorio solo recibe credenciales\credenciales.enc y este LEEME.txt.
+4. En el cliente, despues de descargar el repositorio, ejecute:
+       aGITHUBcliente.bat descomprimir
+   e ingrese la misma clave. Se extraeran los archivos en esta carpeta y
+   11-inventarioSnipeit.bat usara automaticamente snipe_token.txt / snipe_url.txt.
+
+IMPORTANTE
+----------
+- La clave NO se guarda en ningun archivo ni en el repositorio.
+- Si se pierde la clave, no se pueden recuperar las credenciales cifradas.
+- Despues de usar en un cliente, puede borrar los archivos en claro de esta
+  carpeta si no desea dejarlos alli.

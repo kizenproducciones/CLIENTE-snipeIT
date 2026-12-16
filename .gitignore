@@ -1,0 +1,14 @@
+# ==== SNIPE-CLIENTE ====
+# Nunca subir credenciales en claro
+/credenciales/*
+!/credenciales/LEEME.txt
+!/credenciales/credenciales.enc
+
+# Reportes locales generados en cada cliente
+/reportes_inventario/*
+!/reportes_inventario/.gitkeep
+
+# Temporales / sistema
+*.tmp
+Thumbs.db
+desktop.ini

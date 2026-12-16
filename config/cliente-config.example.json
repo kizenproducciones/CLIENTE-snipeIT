@@ -1,0 +1,13 @@
+{
+  "perfil": "cliente-recolector",
+  "servidor": {
+    "host": "192.168.0.10",
+    "snipeit_url": "http://192.168.0.10/",
+    "nota": "Usar la IP del servidor accesible desde el cliente: Ethernet 192.168.0.10 o Wi-Fi 192.168.119.100. Tambien puede ser http://<ip>:8080."
+  },
+  "inventario": {
+    "ejecutar": "11-inventarioSnipeit.bat",
+    "reportes": "reportes_inventario/",
+    "token": "Se solicita al ejecutar; NO guardar tokens en este archivo."
+  }
+}

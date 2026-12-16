@@ -128,6 +128,8 @@ if not errorlevel 1 (
   popd
   rmdir /s /q "%WORK%"
   echo Repositorio: %WEB_URL%
+  echo Abriendo repositorio...
+  start "" "%WEB_URL%"
   pause
   exit /b 0
 )
@@ -182,6 +184,8 @@ echo  Commit : !HASH!
 echo  URL    : %WEB_URL%
 echo ======================================================================
 echo.
+echo Abriendo repositorio...
+start "" "%WEB_URL%"
 pause
 exit /b 0
 

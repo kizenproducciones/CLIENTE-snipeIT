@@ -4,11 +4,32 @@
 !/credenciales/LEEME.txt
 !/credenciales/credenciales.enc
 
-# Reportes locales generados en cada cliente
-/reportes_inventario/*
+# Reportes locales generados en cada cliente (contienen datos del equipo)
+reportes_inventario/*
 !/reportes_inventario/.gitkeep
 
-# Temporales / sistema
+# Secretos / credenciales (defensa en profundidad)
+.env
+.env.*
+*.env
+*token*.txt
+*secret*
+*.key
+*.pem
+*.pfx
+*.p12
+*.cer
+*.crt
+*.der
+*.jks
+*.keystore
+
+# Backups / logs / temporales
+*.log
+*.bak
+*.old
 *.tmp
+*.tmp~
 Thumbs.db
 desktop.ini
+.DS_Store

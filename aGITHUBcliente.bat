@@ -115,6 +115,44 @@ if defined BADCRED (
   exit /b 1
 )
 
+REM --- Seguridad: bloquear secretos/archivos sensibles fuera de lo permitido ---
+set "BADFILE="
+for /f "usebackq delims=" %%F in (`git diff --cached --name-only`) do (
+  set "_F=%%F"
+  echo(!_F!| findstr /I /B /C:"credenciales/" >nul
+  if errorlevel 1 (
+    for /f "usebackq delims=" %%X in (`powershell -NoProfile -Command "$n='%%~nxF'; $p='%%F'; if($n -match '^(^\.env$|\.env\..+|.*\.env)$' -or $n -match 'token.*\.txt$|secret|\.key$|\.pem$|\.pfx$|\.p12$|\.cer$|\.crt$|\.der$|\.jks$|\.keystore$'){Write-Output $p}"`) do set "BADFILE=%%X"
+  )
+)
+if defined BADFILE (
+  echo.
+  echo [ERROR] Archivo sensible detectado en staging: !BADFILE!
+  echo Subida cancelada. Revise el contenido y el .gitignore.
+  popd
+  rmdir /s /q "%WORK%"
+  pause
+  exit /b 1
+)
+
+REM --- Seguridad: bloquear archivos grandes (>50 MB) ---
+set "BIGFILE="
+for /f "usebackq delims=" %%F in (`git diff --cached --name-only`) do (
+  if exist "%%F" (
+    for %%S in ("%%F") do (
+      if %%~zS GTR 52428800 set "BIGFILE=%%F (%%~zS bytes)"
+    )
+  )
+)
+if defined BIGFILE (
+  echo.
+  echo [ERROR] Archivo demasiado grande en staging ^(^>50 MB^): !BIGFILE!
+  echo Subida cancelada.
+  popd
+  rmdir /s /q "%WORK%"
+  pause
+  exit /b 1
+)
+
 REM --- Identidad para el commit ---
 git config user.name >nul 2>&1
 if errorlevel 1 git config user.name "kizenproducciones"

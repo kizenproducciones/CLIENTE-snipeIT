@@ -1,0 +1,54 @@
+SNIPE-CLIENTE (PAQUETE PORTABLE)
+================================
+
+Este paquete es portable: se puede copiar y ejecutar desde cualquier PC Windows
+sin instalacion, siempre que cumpla los requisitos.
+
+Requisitos
+----------
+- Windows 10/11 con PowerShell (incluido por defecto).
+- Acceso de red al servidor Snipe-IT.
+- URL de Snipe-IT y token API valido.
+- Permisos locales para ejecutar scripts .bat/.ps1.
+
+Estructura
+----------
+- subeAccesorios.bat      Detecta dispositivos conectados y consulta si subirlos a Snipe-IT.
+- subirLicencias.bat      Detecta licencias (Windows/Office) y consulta si subirlas a Snipe-IT.
+- subePersonas.bat        Carga/actualiza personas en Snipe-IT (con perfil/grupo).
+- creaGrupos.bat          Crea grupos de privilegios en Snipe-IT (Admin/Superusuario/Normal).
+- detectaAccesorios.bat   Solo detecta y muestra dispositivos conectados (no sube nada).
+- credenciales\           Archivos de configuracion/credenciales (no subir secretos a Git).
+- config\                 Configuracion local.
+- reportes_inventario\    Salidas/reportes.
+
+Configuracion (recomendada)
+---------------------------
+Crear estos archivos (texto plano, una sola linea):
+
+  credenciales\snipe_url.txt    Ej: http://192.168.0.10
+  credenciales\snipe_token.txt  Token API de Snipe-IT
+
+Si no existen, los scripts los piden por pantalla.
+Si presiona Enter en la URL, se usa por defecto: http://192.168.0.10
+
+Uso
+---
+1. Copiar la carpeta completa al PC cliente (o ejecutarla desde la ruta UNC).
+2. Ejecutar el .bat que corresponda con doble clic o desde CMD/PowerShell.
+3. Revisar la deteccion/resumen en pantalla.
+4. Confirmar cada carga cuando el script lo pregunte (S/N/A/X/O segun el caso).
+
+Notas de seguridad
+------------------
+- No guardar tokens ni claves en repositorios publicos.
+- Los archivos resultado.txt/error.txt pueden contener datos sensibles; borrarlos si no se necesitan.
+- Las licencias y datos personales (seriales, IMEI, usuarios) deben manejarse segun politica interna.
+- Los scripts no suben datos sin confirmacion del operador.
+
+Solucion de problemas
+---------------------
+- "Falta URL o token": crear credenciales\snipe_url.txt y snipe_token.txt.
+- "No se pudo conectar": verificar red, URL y que Snipe-IT este activo.
+- Errores de validacion: el script muestra el mensaje real devuelto por la API.
+- Para reintentar una persona con password: la clave y confirmacion deben ser identicas (mayusculas/minusculas).

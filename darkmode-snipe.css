@@ -1,0 +1,18 @@
+/* Snipe-IT Dark Mode (custom) - pegar en Admin > Branding > Custom CSS */
+body, .content-wrapper, .right-side, .wrapper { background:#1e1e1e !important; color:#d7d7d7 !important; }
+.main-header .navbar, .main-header .logo { background:#151515 !important; border-color:#2a2a2a !important; }
+.main-sidebar, .left-side, .sidebar, .sidebar-menu>li>a { background:#181818 !important; color:#d0d0d0 !important; }
+.sidebar-menu>li:hover>a, .sidebar-menu>li.active>a { background:#2a2a2a !important; color:#fff !important; }
+.box, .panel, .well, .modal-content, .dropdown-menu { background:#242424 !important; color:#d7d7d7 !important; border-color:#3a3a3a !important; }
+.box-header, .panel-heading, .modal-header, .modal-footer { background:#2b2b2b !important; color:#f0f0f0 !important; border-color:#3a3a3a !important; }
+.table, .table>thead>tr>th, .table>tbody>tr>td, .table-striped>tbody>tr:nth-of-type(odd) { background:#242424 !important; color:#d7d7d7 !important; border-color:#3a3a3a !important; }
+.table-striped>tbody>tr:nth-of-type(even) { background:#1f1f1f !important; }
+input, select, textarea, .form-control, .select2-container--default .select2-selection--single { background:#1a1a1a !important; color:#e6e6e6 !important; border-color:#444 !important; }
+a { color:#6fb3ff !important; }
+.btn-default { background:#333 !important; color:#eee !important; border-color:#555 !important; }
+.breadcrumb, .content-header>.breadcrumb { background:transparent !important; color:#bbb !important; }
+footer.main-footer { background:#181818 !important; color:#bbb !important; border-color:#2a2a2a !important; }
+.label, .badge { filter: brightness(0.95); }
+.alert { filter: brightness(0.9); }
+.login-page, .login-box-body { background:#242424 !important; color:#ddd !important; }
+.small-box { filter: brightness(0.9); }
